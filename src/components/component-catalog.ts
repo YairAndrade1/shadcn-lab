@@ -1,0 +1,71 @@
+type ComponentStatus = "composed" | "installed"
+
+type ComponentEntry = {
+  description: string
+  slug: string
+  status: ComponentStatus
+  title: string
+}
+
+const componentEntries: ComponentEntry[] = [
+  { description: "Disclosure sections for dense settings or reference content.", slug: "accordion", status: "installed", title: "Accordion" },
+  { description: "Inline status messaging for success, warning, and error states.", slug: "alert", status: "installed", title: "Alert" },
+  { description: "Confirmation dialog for destructive or important decisions.", slug: "alert-dialog", status: "installed", title: "Alert Dialog" },
+  { description: "Constrain media or preview content to a fixed ratio.", slug: "aspect-ratio", status: "installed", title: "Aspect Ratio" },
+  { description: "User identity display with image, fallback, badge, and groups.", slug: "avatar", status: "installed", title: "Avatar" },
+  { description: "Compact labels for status, metadata, and categories.", slug: "badge", status: "installed", title: "Badge" },
+  { description: "Path navigation for nested product surfaces.", slug: "breadcrumb", status: "installed", title: "Breadcrumb" },
+  { description: "Primary, secondary, outline, ghost, destructive, and link actions.", slug: "button", status: "installed", title: "Button" },
+  { description: "Grouped actions with shared borders and compact spacing.", slug: "button-group", status: "installed", title: "Button Group" },
+  { description: "Date selection primitive powered by React DayPicker.", slug: "calendar", status: "installed", title: "Calendar" },
+  { description: "Standard content container with header, content, and footer parts.", slug: "card", status: "installed", title: "Card" },
+  { description: "Horizontal carousel primitive using Embla.", slug: "carousel", status: "installed", title: "Carousel" },
+  { description: "Recharts wrappers and tooltip helpers from shadcn.", slug: "chart", status: "installed", title: "Chart" },
+  { description: "Boolean selection control for forms and tables.", slug: "checkbox", status: "installed", title: "Checkbox" },
+  { description: "Controlled hide/show region for compact details.", slug: "collapsible", status: "installed", title: "Collapsible" },
+  { description: "Autocomplete selection built on Base UI.", slug: "combobox", status: "installed", title: "Combobox" },
+  { description: "Command palette pattern for search and action menus.", slug: "command", status: "installed", title: "Command" },
+  { description: "Right-click contextual action menu.", slug: "context-menu", status: "installed", title: "Context Menu" },
+  { description: "Reusable TanStack Table guide component built from shadcn Table.", slug: "data-table", status: "composed", title: "Data Table" },
+  { description: "Date picker composed from Popover and Calendar.", slug: "date-picker", status: "composed", title: "Date Picker" },
+  { description: "Modal surface for focused tasks.", slug: "dialog", status: "installed", title: "Dialog" },
+  { description: "Text direction provider for LTR and RTL surfaces.", slug: "direction", status: "installed", title: "Direction" },
+  { description: "Bottom sheet style dialog powered by Vaul.", slug: "drawer", status: "installed", title: "Drawer" },
+  { description: "Button-triggered menu for grouped actions.", slug: "dropdown-menu", status: "installed", title: "Dropdown Menu" },
+  { description: "Structured empty state for missing or filtered content.", slug: "empty", status: "installed", title: "Empty" },
+  { description: "Composable form field wrappers and messages.", slug: "field", status: "installed", title: "Field" },
+  { description: "Hover-triggered rich preview content.", slug: "hover-card", status: "installed", title: "Hover Card" },
+  { description: "Text input primitive for forms and filters.", slug: "input", status: "installed", title: "Input" },
+  { description: "Input with inline buttons, text, and addons.", slug: "input-group", status: "installed", title: "Input Group" },
+  { description: "One-time-passcode input slots.", slug: "input-otp", status: "installed", title: "Input OTP" },
+  { description: "Structured list item primitive.", slug: "item", status: "installed", title: "Item" },
+  { description: "Keyboard shortcut display.", slug: "kbd", status: "installed", title: "Kbd" },
+  { description: "Accessible form label primitive.", slug: "label", status: "installed", title: "Label" },
+  { description: "Application menubar for top-level commands.", slug: "menubar", status: "installed", title: "Menubar" },
+  { description: "Native select styled with shadcn tokens.", slug: "native-select", status: "installed", title: "Native Select" },
+  { description: "Top-level navigation menu with trigger/content areas.", slug: "navigation-menu", status: "installed", title: "Navigation Menu" },
+  { description: "Page navigation controls.", slug: "pagination", status: "installed", title: "Pagination" },
+  { description: "Anchored floating panel for contextual controls.", slug: "popover", status: "installed", title: "Popover" },
+  { description: "Progress indicator for completion and loading states.", slug: "progress", status: "installed", title: "Progress" },
+  { description: "Mutually exclusive choice control.", slug: "radio-group", status: "installed", title: "Radio Group" },
+  { description: "Resizable panel layout primitive.", slug: "resizable", status: "installed", title: "Resizable" },
+  { description: "Constrained scroll container with styled scrollbars.", slug: "scroll-area", status: "installed", title: "Scroll Area" },
+  { description: "Custom select for option sets.", slug: "select", status: "installed", title: "Select" },
+  { description: "Visual divider for grouping content.", slug: "separator", status: "installed", title: "Separator" },
+  { description: "Side panel dialog for settings and secondary workflows.", slug: "sheet", status: "installed", title: "Sheet" },
+  { description: "Official shadcn sidebar primitive alongside this custom app shell.", slug: "sidebar", status: "installed", title: "Sidebar" },
+  { description: "Placeholder loading blocks.", slug: "skeleton", status: "installed", title: "Skeleton" },
+  { description: "Range input for numeric values.", slug: "slider", status: "installed", title: "Slider" },
+  { description: "Toast notifications using the recommended Sonner component.", slug: "sonner", status: "installed", title: "Sonner" },
+  { description: "Inline loading indicator.", slug: "spinner", status: "installed", title: "Spinner" },
+  { description: "Binary on/off control.", slug: "switch", status: "installed", title: "Switch" },
+  { description: "Semantic table primitives.", slug: "table", status: "installed", title: "Table" },
+  { description: "Tabbed navigation between panels.", slug: "tabs", status: "installed", title: "Tabs" },
+  { description: "Multiline text input.", slug: "textarea", status: "installed", title: "Textarea" },
+  { description: "Pressed/unpressed toggle button.", slug: "toggle", status: "installed", title: "Toggle" },
+  { description: "Grouped toggle selection control.", slug: "toggle-group", status: "installed", title: "Toggle Group" },
+  { description: "Small helper text on hover or focus.", slug: "tooltip", status: "installed", title: "Tooltip" },
+  { description: "Type scale and prose examples using shadcn styling guidance.", slug: "typography", status: "composed", title: "Typography" },
+]
+
+export { componentEntries, type ComponentEntry, type ComponentStatus }

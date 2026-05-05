@@ -23,6 +23,8 @@ Preferred style:
 - Color only for status badges, chart series, KPI signals, and icon highlights.
 - shadcn primitives first; compose realistic product patterns from them.
 - Recharts v3 for charts.
+- Fonts managed through workspace typography presets, using `--font-sans`,
+  `--font-heading`, and `--font-mono`.
 - Lucide icons for generic actions and real brand assets for app logos.
 - Subtle `shadow-sm` card depth, borders, and restrained radius.
 - Fixed/collapsible left sidebar and constrained dashboard content.

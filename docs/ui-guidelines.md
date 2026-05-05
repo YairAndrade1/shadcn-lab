@@ -18,6 +18,8 @@ patterns.
 - Lucide icons for generic UI actions.
 - Real brand assets for popular app icons. Do not redraw brand logos with
   Lucide or handmade SVG approximations.
+- Font presets that change `--font-sans`, `--font-heading`, and `--font-mono`
+  without importing random external fonts.
 - Subtle `shadow-sm` outer cards with a consistent border and radius.
 - Fixed sidebar plus constrained main content.
 - Dense but readable dashboard layouts with real tables, filters, charts, and
@@ -44,6 +46,8 @@ patterns.
   `src/components/component-demo.tsx`
 - Palette management UI:
   `src/components/workspace-palette-manager.tsx`
+- Font management UI:
+  `src/components/workspace-font-manager.tsx`
 - Brand app icon treatment:
   `src/components/connected-apps-card.tsx`
 
@@ -118,6 +122,22 @@ Rules:
 - Use cards for real repeated items, modals, tables, charts, forms, and framed
   tools. Do not wrap every page section in extra nested cards.
 
+## Typography Rules
+
+Typography should support dense product UI. It should not become the visual
+concept by itself.
+
+- Prefer the existing Geist font for the default product look.
+- Manage fonts through presets in `src/components/workspace-font-manager.tsx`.
+- Apply fonts through `--font-sans`, `--font-heading`, and `--font-mono`.
+- Use system/local stacks for demos unless the project already has an approved
+  brand font.
+- Keep headings calm: no serif display shortcuts, no dramatic letter spacing,
+  and no oversized type inside dashboards.
+- Use mono only for code, IDs, invoice numbers, and technical values.
+- Preview body, heading, metric, status, and mono examples before accepting a
+  font preset.
+
 ## Layout Rules
 
 Use calm, predictable product layout.
@@ -155,6 +175,8 @@ Use shadcn primitives first.
   `DropdownMenu`.
 - Loading: `Skeleton`, `Spinner`, `Progress` only when each one represents a
   distinct state. Do not put a progress bar under a slider.
+- Typography presets: use the Fonts workspace section instead of hardcoding
+  font stacks in individual components.
 
 Use composed components for real patterns:
 
@@ -220,6 +242,7 @@ Before calling a UI task done:
 - Check expanded and collapsed sidebar.
 - Check that there is no page-level horizontal scrollbar.
 - Check the settings and dashboard surfaces at desktop width.
+- Check the Fonts workspace page if typography behavior changed.
 - Verify chart canvases/SVGs are not blank.
 - Verify table overflow is local to the table, not the whole page.
 - Make sure status badges, chart series, and icons still have color.
@@ -242,4 +265,3 @@ src/components/dashboard-charts.tsx, and src/components/dashboard-tables.tsx.
 Avoid marketing heroes, gradients, heavy shadows, glass effects, one-color
 palettes, fake decorative charts, and page-level horizontal scroll.
 ```
-

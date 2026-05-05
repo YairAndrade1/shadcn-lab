@@ -28,6 +28,8 @@ Use this repo when another demo needs:
   tabs, settings, and dashboards.
 - Recharts examples for area, line, bar, composed, pie, radar, and radial
   charts.
+- Font presets that can be selected, created, edited, and deleted like color
+  palettes.
 - Subtle shadcn-style shadows and card depth.
 - A fixed/collapsible sidebar layout without horizontal scroll.
 - Clear examples of primitive components and composed patterns.
@@ -42,6 +44,7 @@ Key files to inspect:
 - `src/components/component-catalog.ts`
 - `src/components/component-demo.tsx`
 - `src/components/workspace-palette-manager.tsx`
+- `src/components/workspace-font-manager.tsx`
 
 ## Scripts
 

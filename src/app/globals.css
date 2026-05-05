@@ -161,4 +161,12 @@
   [data-icon-color-mode="palette"] .signal-icon-box .palette-icon {
     color: var(--signal-color, var(--primary));
   }
+
+  [data-font-profile] :is(h1, h2, h3, [data-slot="card-title"], [data-slot="dialog-title"]) {
+    font-family: var(--font-heading);
+  }
+
+  [data-font-profile] :is(code, kbd, pre, samp, [data-font-role="mono"]) {
+    font-family: var(--font-mono);
+  }
 }

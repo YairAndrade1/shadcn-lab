@@ -18,6 +18,7 @@ import {
   LayoutDashboard,
   Palette,
   Settings,
+  Type,
   type LucideIcon,
 } from "lucide-react"
 
@@ -45,6 +46,7 @@ import { cn } from "@/lib/utils"
 const mainNavItems = [
   { label: "Dashboard", href: "/", icon: LayoutDashboard },
   { label: "Palettes", href: "/workspace/palettes", icon: Palette },
+  { label: "Fonts", href: "/workspace/fonts", icon: Type },
   { label: "Components", href: "/components", icon: FolderKanban },
 ]
 
@@ -69,17 +71,40 @@ type PaletteDraft = {
   surface: string
 }
 
+type FontOption = {
+  name: string
+  description: string
+  vars: CSSProperties & Record<`--${string}`, string>
+}
+
+type FontDraft = {
+  name: string
+  description: string
+  sans: string
+  heading: string
+  mono: string
+}
+
 type PaletteManagerContextValue = {
   activePalette: PaletteOption
+  activeFont: FontOption
   colorFields: typeof colorFields
   createPaletteFromDraft: (draft: PaletteDraft) => void
   deletePalette: (name: string) => void
   draftFromPalette: (palette: PaletteOption) => PaletteDraft
+  createFontFromDraft: (draft: FontDraft) => void
+  deleteFont: (name: string) => void
+  draftFromFont: (font: FontOption) => FontDraft
+  fontFields: typeof fontFields
+  fontName: string
+  fontOptions: FontOption[]
   iconColorMode: IconColorMode
   paletteOptions: PaletteOption[]
   paletteName: string
+  setFontName: (name: string) => void
   setIconColorMode: (mode: IconColorMode) => void
   setPaletteName: (name: string) => void
+  updateFontFromDraft: (name: string, draft: FontDraft) => void
   updatePaletteFromDraft: (name: string, draft: PaletteDraft) => void
 }
 
@@ -292,6 +317,82 @@ const colorFields: Array<{
   { key: "surface", label: "Surface" },
 ]
 
+const fontStack = {
+  geistMono: "var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  geistSans: "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif",
+  mono: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  rounded: "ui-rounded, var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif",
+  system: "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+} as const
+
+const fonts: FontOption[] = [
+  {
+    name: "Geist Product",
+    description: "Default clean product typography used across this workspace.",
+    vars: {
+      "--font-sans": fontStack.geistSans,
+      "--font-heading": fontStack.geistSans,
+      "--font-mono": fontStack.geistMono,
+    },
+  },
+  {
+    name: "System Neutral",
+    description: "Native platform stack for dense internal tools.",
+    vars: {
+      "--font-sans": fontStack.system,
+      "--font-heading": fontStack.system,
+      "--font-mono": fontStack.mono,
+    },
+  },
+  {
+    name: "Rounded Product",
+    description: "Softer UI stack for demos that need a friendlier voice.",
+    vars: {
+      "--font-sans": fontStack.rounded,
+      "--font-heading": fontStack.rounded,
+      "--font-mono": fontStack.geistMono,
+    },
+  },
+  {
+    name: "Mono Detail",
+    description: "Geist interface text paired with mono values and code-heavy data.",
+    vars: {
+      "--font-sans": fontStack.geistSans,
+      "--font-heading": fontStack.geistSans,
+      "--font-mono": fontStack.geistMono,
+    },
+  },
+]
+
+function createFont(draft: FontDraft): FontOption {
+  return {
+    name: draft.name,
+    description: draft.description,
+    vars: {
+      "--font-sans": draft.sans,
+      "--font-heading": draft.heading,
+      "--font-mono": draft.mono,
+    },
+  }
+}
+
+const defaultFontDraft: FontDraft = {
+  name: "",
+  description: "Custom workspace typography preset.",
+  sans: fontStack.geistSans,
+  heading: fontStack.geistSans,
+  mono: fontStack.geistMono,
+}
+
+const fontFields: Array<{
+  key: keyof Omit<FontDraft, "description" | "name">
+  label: string
+}> = [
+  { key: "sans", label: "Body" },
+  { key: "heading", label: "Headings" },
+  { key: "mono", label: "Mono" },
+]
+
 const PaletteManagerContext = createContext<PaletteManagerContextValue | null>(null)
 
 function usePaletteManager() {
@@ -312,6 +413,16 @@ function draftFromPalette(palette: PaletteOption): PaletteDraft {
     primary: String(palette.vars["--primary"] ?? "#3f3f46"),
     secondary: String(palette.vars["--secondary"] ?? "#f4f4f5"),
     surface: String(palette.vars["--card"] ?? "#ffffff"),
+  }
+}
+
+function draftFromFont(font: FontOption): FontDraft {
+  return {
+    description: font.description,
+    heading: String(font.vars["--font-heading"] ?? fontStack.geistSans),
+    mono: String(font.vars["--font-mono"] ?? fontStack.geistMono),
+    name: font.name,
+    sans: String(font.vars["--font-sans"] ?? fontStack.geistSans),
   }
 }
 
@@ -479,11 +590,14 @@ function SidebarAccountFooter({ collapsed }: { collapsed: boolean }) {
 function DashboardShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false)
   const [paletteName, setPaletteName] = useState("Vivid Signal")
+  const [fontName, setFontName] = useState("Geist Product")
   const [iconColorMode, setIconColorMode] = useState<IconColorMode>("original")
   const [paletteOptions, setPaletteOptions] = useState<PaletteOption[]>(palettes)
+  const [fontOptions, setFontOptions] = useState<FontOption[]>(fonts)
   const ToggleIcon = collapsed ? ChevronRight : ChevronLeft
   const activePalette =
     paletteOptions.find((palette) => palette.name === paletteName) ?? palettes[0]
+  const activeFont = fontOptions.find((font) => font.name === fontName) ?? fonts[0]
   const pathname = usePathname()
 
   function isActivePath(href: string) {
@@ -499,6 +613,29 @@ function DashboardShell({ children }: { children: ReactNode }) {
     const existingNames = new Set(
       paletteOptions
         .map((palette) => palette.name)
+        .filter((name) => name !== currentName)
+    )
+
+    if (!existingNames.has(trimmedName)) {
+      return trimmedName
+    }
+
+    let index = 2
+    let nextName = `${trimmedName} ${index}`
+
+    while (existingNames.has(nextName)) {
+      index += 1
+      nextName = `${trimmedName} ${index}`
+    }
+
+    return nextName
+  }
+
+  function getUniqueFontName(requestedName: string, currentName?: string) {
+    const trimmedName = requestedName.trim() || `Custom ${fontOptions.length + 1}`
+    const existingNames = new Set(
+      fontOptions
+        .map((font) => font.name)
         .filter((name) => name !== currentName)
     )
 
@@ -552,17 +689,61 @@ function DashboardShell({ children }: { children: ReactNode }) {
     })
   }
 
+  function createFontFromDraft(draft: FontDraft) {
+    const trimmedName = draft.name.trim() || `Custom ${fontOptions.length + 1}`
+    const name = getUniqueFontName(trimmedName)
+    const nextFont = createFont({ ...draft, name })
+
+    setFontOptions((current) => [...current, nextFont])
+    setFontName(nextFont.name)
+  }
+
+  function updateFontFromDraft(currentName: string, draft: FontDraft) {
+    const name = getUniqueFontName(draft.name, currentName)
+    const nextFont = createFont({ ...draft, name })
+
+    setFontOptions((current) =>
+      current.map((font) => (font.name === currentName ? nextFont : font))
+    )
+    setFontName((current) => (current === currentName ? nextFont.name : current))
+  }
+
+  function deleteFont(name: string) {
+    setFontOptions((current) => {
+      if (current.length <= 1) {
+        return current
+      }
+
+      const next = current.filter((font) => font.name !== name)
+
+      if (fontName === name) {
+        setFontName(next[0]?.name ?? fonts[0].name)
+      }
+
+      return next
+    })
+  }
+
   const paletteManagerValue: PaletteManagerContextValue = {
     activePalette,
+    activeFont,
     colorFields,
+    createFontFromDraft,
     createPaletteFromDraft,
+    deleteFont,
     deletePalette,
+    draftFromFont,
     draftFromPalette,
+    fontFields,
+    fontName,
+    fontOptions,
     iconColorMode,
     paletteName,
     paletteOptions,
+    setFontName,
     setIconColorMode,
     setPaletteName,
+    updateFontFromDraft,
     updatePaletteFromDraft,
   }
 
@@ -570,9 +751,12 @@ function DashboardShell({ children }: { children: ReactNode }) {
     <PaletteManagerContext.Provider value={paletteManagerValue}>
       <div
         data-icon-color-mode={iconColorMode}
+        data-font-profile={activeFont.name}
         className="min-h-screen w-full max-w-full overflow-x-hidden bg-background text-foreground"
         style={{
           ...activePalette.vars,
+          ...activeFont.vars,
+          fontFamily: "var(--font-sans)",
         }}
       >
       <aside
@@ -658,7 +842,10 @@ function DashboardShell({ children }: { children: ReactNode }) {
 export {
   DashboardShell,
   defaultDraft,
+  defaultFontDraft,
   usePaletteManager,
+  type FontDraft,
+  type FontOption,
   type PaletteDraft,
   type PaletteOption,
 }
